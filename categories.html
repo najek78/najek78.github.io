@@ -1,16 +1,14 @@
-
 <!DOCTYPE html>
 <html lang="pl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Kategorie – Złote Heimerki 2026</title>
+<title>Kategorie</title>
 
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="/statuetka.png">
 
 <style>
-
-
 * {
   box-sizing: border-box;
 }
@@ -20,14 +18,9 @@ body {
   min-height: 100vh;
   color: #D3AF37;
   font-family: 'Cinzel', serif;
-
   background:
-    linear-gradient(
-      rgba(2,8,23,0.72),
-      rgba(2,8,23,0.82)
-    ),
+    linear-gradient(rgba(2,8,23,0.72), rgba(2,8,23,0.82)),
     url("tloo.png") center center / cover fixed no-repeat;
-
   position: relative;
 }
 
@@ -37,7 +30,6 @@ body::before {
   inset: 0;
   pointer-events: none;
   z-index: 0;
-
   background:
     radial-gradient(circle at 25% 30%, rgba(255,215,0,0.10), transparent 40%),
     radial-gradient(circle at 75% 70%, rgba(255,215,0,0.08), transparent 45%),
@@ -54,7 +46,6 @@ body::after {
   transform: translate(-50%, -50%);
   pointer-events: none;
   z-index: 0;
-
   background: radial-gradient(
     circle,
     rgba(255,215,0,0.12),
@@ -115,11 +106,9 @@ button:hover {
 .grid {
   position: relative;
   z-index: 1;
-
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 24px;
-
   padding: 20px 80px 50px;
   max-width: 1700px;
   margin: auto;
@@ -128,34 +117,26 @@ button:hover {
 .card {
   position: relative;
   overflow: hidden;
-
   border: 2px solid #D3AF37;
   border-radius: 18px;
   padding: 18px;
-
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
-
   min-height: 165px;
-
   transition:
     transform 0.3s ease,
     box-shadow 0.3s ease;
-
   opacity: 0;
   animation: cardFade 0.7s ease forwards;
 }
-
-/* TŁO KART */
 
 .card::before {
   content: "";
   position: absolute;
   inset: 0;
   z-index: 0;
-
   background:
     linear-gradient(
       rgba(2,8,23,0.40),
@@ -166,7 +147,6 @@ button:hover {
 
 .card:hover {
   transform: translateY(-7px);
-
   box-shadow:
     0 0 18px rgba(255,215,0,0.4),
     0 0 35px rgba(255,215,0,0.2);
@@ -198,11 +178,11 @@ button:hover {
   margin-bottom: 12px;
   position: relative;
   z-index: 2;
+  text-align: center;
 }
 
 .card.voted {
   border-color: #00ff9c;
-
   box-shadow:
     0 0 12px rgba(0,255,156,0.35),
     0 0 25px rgba(0,255,156,0.15);
@@ -210,10 +190,14 @@ button:hover {
 
 .card.not-voted {
   border-color: #ff3b3b;
-
   box-shadow:
     0 0 12px rgba(255,59,59,0.35),
     0 0 25px rgba(255,59,59,0.15);
+}
+
+.card.closed {
+  border-color: #888;
+  box-shadow: 0 0 12px rgba(180,180,180,0.2);
 }
 
 .mini-nominees {
@@ -221,12 +205,10 @@ button:hover {
   right: 16px;
   top: 50%;
   transform: translateY(-50%);
-
   display: grid;
   grid-template-columns: repeat(2, 46px);
   grid-template-rows: repeat(3, 46px);
   gap: 8px;
-
   pointer-events: none;
   z-index: 2;
 }
@@ -237,7 +219,6 @@ button:hover {
   border-radius: 50%;
   border: 2px solid #D3AF37;
   object-fit: cover;
-
   box-shadow:
     0 0 10px rgba(255,215,0,0.5),
     0 0 22px rgba(255,215,0,0.2);
@@ -264,22 +245,71 @@ button:hover {
   white-space: nowrap;
 }
 
-.card.last-card {
-  grid-column: 2;
+.card.bottom-left {
+  grid-column: 1;
 }
 
-/* RESPONSYWNOŚĆ */
+.logo-container {
+  grid-column: 2;
+  grid-row: 4;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 165px;
+  position: relative;
+  z-index: 2;
+}
+
+.logo-container img {
+  display: block;
+  width: 100%;
+  max-width: 220px;
+  max-height: 165px;
+  object-fit: contain;
+  filter: drop-shadow(0 0 15px rgba(255,215,0,0.35));
+}
+
+.card.bottom-right {
+  grid-column: 3;
+}
+
+.closed-message {
+  color: #ddd;
+  font-size: 13px;
+  margin-top: 4px;
+  position: relative;
+  z-index: 2;
+  text-align: center;
+}
 
 @media (max-width: 1100px) {
   .grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
     padding: 20px 35px 40px;
+    gap: 18px;
   }
 
-  .card.last-card {
-    grid-column: 1 / -1;
-    width: 50%;
-    justify-self: center;
+  .card {
+    padding: 14px;
+  }
+
+  .mini-nominees {
+    right: 8px;
+    grid-template-columns: repeat(2, 36px);
+    grid-template-rows: repeat(3, 36px);
+    gap: 5px;
+  }
+
+  .mini-avatar {
+    width: 36px;
+    height: 36px;
+  }
+
+  .card-content {
+    width: 70%;
+  }
+
+  .logo-container img {
+    max-width: 160px;
   }
 }
 
@@ -297,6 +327,13 @@ button:hover {
   .top-buttons {
     top: 15px;
     left: 15px;
+    flex-wrap: wrap;
+    max-width: calc(100% - 90px);
+  }
+
+  .top-buttons button {
+    font-size: 11px;
+    padding: 9px 11px;
   }
 
   .user-avatar {
@@ -310,9 +347,20 @@ button:hover {
     min-height: 155px;
   }
 
-  .card.last-card {
+  .card.bottom-left,
+  .card.bottom-right {
     grid-column: auto;
-    width: 100%;
+  }
+
+  .logo-container {
+    grid-column: 1;
+    grid-row: auto;
+    min-height: 130px;
+  }
+
+  .logo-container img {
+    max-width: 180px;
+    max-height: 130px;
   }
 
   .mini-nominees {
@@ -330,25 +378,22 @@ button:hover {
     width: 65%;
   }
 }
-
-
 </style>
 </head>
 
 <body>
 
-<img id="avatar" class="user-avatar">
+<img id="avatar" class="user-avatar" alt="Avatar użytkownika">
 
 <div class="top-buttons">
-
-  <button onclick="window.location.href='summary.html'">
+  <button id="summaryButton" style="display:none"
+    onclick="window.location.href='summary.html'">
     Podsumowanie
   </button>
 
   <button onclick="logout()">
     Wyloguj
   </button>
-
 </div>
 
 <h1 class="title">KATEGORIE</h1>
@@ -358,13 +403,19 @@ button:hover {
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <script>
-
 const { createClient } = supabase;
 
 const supabaseClient = createClient(
-  "https://vxbdvwjxudlxybnfsugn.supabase.co",
+  "https://vxbdvwjxudlxybnfsugn.supabase.co/",
   "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZ4YmR2d2p4dWRseHlibmZzdWduIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzExODQyODEsImV4cCI6MjA4Njc2MDI4MX0.ZJG2DTwhcj8nG9eyUN1B3Zuf2IFIIZcq1rYpsYptrBk"
 );
+
+// UUID konta administratora
+const ADMIN_ID = "327a00ae-4edf-4679-b3ea-03e0e3a4f5a9";
+
+// Koniec głosowania: 28 grudnia 2026, godz. 00:00 czasu polskiego.
+// W grudniu Polska używa UTC+1.
+const VOTING_END_DATE = new Date("2026-12-28T00:00:00+01:00");
 
 const categoryOrder = [
   "Event roku",
@@ -376,59 +427,65 @@ const categoryOrder = [
   "Cytat roku",
   "LC klip roku",
   "Peak klip roku",
-  "Klip roku"
+  "Klip roku",
+  "Słowo roku"
 ];
 
+function isVotingClosed() {
+  return Date.now() >= VOTING_END_DATE.getTime();
+}
+
 async function checkUser() {
+  const {
+    data: { user },
+    error
+  } = await supabaseClient.auth.getUser();
 
-  const { data: { user } } =
-    await supabaseClient.auth.getUser();
-
-  if (!user) {
+  if (error || !user) {
     window.location.href = "index.html";
     return null;
   }
 
   document.getElementById("avatar").src =
-    user.user_metadata.avatar_url;
+    user.user_metadata?.avatar_url || "images/placeholder.png";
+
+  // Przycisk podsumowania widzi wyłącznie konto administratora.
+  if (user.id === ADMIN_ID) {
+    document.getElementById("summaryButton").style.display = "inline-block";
+  }
 
   return user;
 }
 
 async function loadCategories() {
-
   const user = await checkUser();
 
   if (!user) return;
 
-  const { data: categories, error: categoriesError } =
-    await supabaseClient
-      .from("categories")
-      .select("*");
-
-  const { data: votes, error: votesError } =
-    await supabaseClient
-      .from("votes")
-      .select("*")
-      .eq("user_id", user.id);
-
-  const { data: nominees, error: nomineesError } =
-    await supabaseClient
-      .from("nominees")
-      .select("*");
+  const [
+    { data: categories, error: categoriesError },
+    { data: votes, error: votesError },
+    { data: nominees, error: nomineesError }
+  ] = await Promise.all([
+    supabaseClient.from("categories").select("*"),
+    supabaseClient.from("votes").select("*").eq("user_id", user.id),
+    supabaseClient.from("nominees").select("*")
+  ]);
 
   if (categoriesError || votesError || nomineesError) {
     console.error(
       categoriesError || votesError || nomineesError
     );
+    alert("Nie udało się pobrać danych.");
     return;
   }
 
   const container = document.getElementById("categories");
-
   container.innerHTML = "";
 
-  // Ustawienie kolejności dziesięciu kategorii
+  const votingClosed = isVotingClosed();
+
+  // Sortowanie kategorii według ustalonej kolejności.
   categories.sort((a, b) => {
     const indexA = categoryOrder.indexOf(a.name);
     const indexB = categoryOrder.indexOf(b.name);
@@ -438,40 +495,51 @@ async function loadCategories() {
   });
 
   categories.forEach((category, index) => {
-
     const voted = votes.some(
       v => v.category_id == category.id
     );
 
-    const categoryNominees = nominees
-      .filter(n => n.category_id == category.id)
-      .slice(0, 5);
-
     const div = document.createElement("div");
 
     div.className = "card " +
-      (voted ? "voted" : "not-voted");
+      (votingClosed ? "closed" : (voted ? "voted" : "not-voted"));
 
+    // Dwie ostatnie kategorie: dół po lewej i po prawej.
     if (index === 9) {
-      div.classList.add("last-card");
+      div.classList.add("bottom-left");
+    }
+
+    if (index === 10) {
+      div.classList.add("bottom-right");
     }
 
     div.style.animationDelay = `${index * 0.08}s`;
 
-    const mini = document.createElement("div");
-    mini.className = "mini-nominees";
+    // Miniaturki tworzymy dla wszystkich kategorii poza "Klip roku".
+    const isKlipRoku =
+      category.name.trim().toLocaleLowerCase("pl-PL") === "klip roku";
 
-    categoryNominees.forEach((n, i) => {
+    if (!isKlipRoku) {
+      const categoryNominees = nominees
+        .filter(n => n.category_id == category.id)
+        .slice(0, 5);
 
-      const img = document.createElement("img");
+      const mini = document.createElement("div");
+      mini.className = "mini-nominees";
 
-      img.src = n.avatar_url;
-      img.className =
-        "mini-avatar" + (i === 4 ? " fifth" : "");
+      categoryNominees.forEach((n, i) => {
+        const img = document.createElement("img");
 
-      mini.appendChild(img);
+        img.src = n.avatar_url || "images/placeholder.png";
+        img.className =
+          "mini-avatar" + (i === 4 ? " fifth" : "");
+        img.alt = n.name || "Nominowany";
 
-    });
+        mini.appendChild(img);
+      });
+
+      div.appendChild(mini);
+    }
 
     const content = document.createElement("div");
     content.className = "card-content";
@@ -481,20 +549,29 @@ async function loadCategories() {
 
     const status = document.createElement("div");
     status.className = "status";
-    status.textContent = voted
-      ? "✔ Zagłosowano"
-      : "❌ Nie zagłosowano";
+
+    if (votingClosed) {
+      status.textContent = voted
+        ? "✔ Oddano głos"
+        : "Głosowanie zakończone";
+    } else {
+      status.textContent = voted
+        ? "✔ Zagłosowano"
+        : "❌ Nie zagłosowano";
+    }
 
     content.appendChild(title);
     content.appendChild(status);
 
-    div.appendChild(mini);
     div.appendChild(content);
 
-    if (!voted) {
-
+    if (votingClosed) {
+      const closedMessage = document.createElement("div");
+      closedMessage.className = "closed-message";
+      closedMessage.textContent = "Głosowanie zakończone";
+      div.appendChild(closedMessage);
+    } else if (!voted) {
       const button = document.createElement("button");
-
       button.textContent = "Głosuj";
 
       button.addEventListener("click", () => {
@@ -502,30 +579,41 @@ async function loadCategories() {
       });
 
       div.appendChild(button);
-
     }
 
     container.appendChild(div);
-
   });
 
+  // Logo w pustym miejscu pomiędzy dwiema ostatnimi kategoriami.
+  const logoContainer = document.createElement("div");
+  logoContainer.className = "logo-container";
+
+  const logo = document.createElement("img");
+  logo.src = "logo.png";
+  logo.alt = "Logo Złotych Heimerków 2026";
+
+  logoContainer.appendChild(logo);
+  container.appendChild(logoContainer);
 }
 
 function goToVote(categoryId) {
+  // Dodatkowa kontrola przed przejściem do strony głosowania.
+  if (isVotingClosed()) {
+    alert("Głosowanie zostało już zakończone.");
+    loadCategories();
+    return;
+  }
+
   window.location.href =
-    "vote.html?category=" + categoryId;
+    "vote.html?category=" + encodeURIComponent(categoryId);
 }
 
 async function logout() {
-
   await supabaseClient.auth.signOut();
-
   window.location.href = "index.html";
-
 }
 
 loadCategories();
-
 </script>
 
 </body>

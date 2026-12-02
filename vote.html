@@ -7,31 +7,22 @@
 <title>Głosowanie</title>
 
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="/statuetka.png">
 
 <style>
-
-
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
   margin: 0;
   color: #D3AF37;
   font-family: 'Cinzel', serif;
-
   display: flex;
   flex-direction: column;
   align-items: center;
   min-height: 100vh;
-
   background:
-    linear-gradient(
-      rgba(2,8,23,0.72),
-      rgba(2,8,23,0.84)
-    ),
+    linear-gradient(rgba(2,8,23,0.72), rgba(2,8,23,0.84)),
     url("tloo.png") center center / cover fixed no-repeat;
-
   position: relative;
 }
 
@@ -41,7 +32,6 @@ body::before {
   inset: 0;
   pointer-events: none;
   z-index: 0;
-
   background:
     radial-gradient(circle at 25% 30%, rgba(255,215,0,0.10), transparent 40%),
     radial-gradient(circle at 75% 70%, rgba(255,215,0,0.08), transparent 45%),
@@ -58,18 +48,10 @@ body::after {
   transform: translate(-50%,-50%);
   pointer-events: none;
   z-index: 0;
-
-  background: radial-gradient(
-    circle,
-    rgba(255,215,0,0.12),
-    transparent 65%
-  );
+  background: radial-gradient(circle, rgba(255,215,0,0.12), transparent 65%);
 }
 
-body > * {
-  position: relative;
-  z-index: 1;
-}
+body > * { position: relative; z-index: 1; }
 
 h1 {
   margin-top: 20px;
@@ -93,28 +75,32 @@ h2 {
 
 .nominee-card {
   width: 320px;
-
   background: rgba(2,8,23,0.65);
   backdrop-filter: blur(10px);
-
   border: 2px solid #D3AF37;
   border-radius: 18px;
   padding: 14px;
   text-align: center;
-
-  box-shadow:
-    0 0 18px rgba(255,215,0,0.2),
-    inset 0 0 20px rgba(255,215,0,0.04);
-
+  box-shadow: 0 0 18px rgba(255,215,0,0.2),
+              inset 0 0 20px rgba(255,215,0,0.04);
   transition: 0.3s;
 }
 
 .nominee-card:hover {
   transform: translateY(-5px);
+  box-shadow: 0 0 22px rgba(255,215,0,0.4),
+              0 0 40px rgba(255,215,0,0.12);
+}
 
-  box-shadow:
-    0 0 22px rgba(255,215,0,0.4),
-    0 0 40px rgba(255,215,0,0.12);
+.nominee-card h3 {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  margin: 8px 0 10px;
+  min-height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .nominee-avatar {
@@ -123,30 +109,315 @@ h2 {
   object-fit: cover;
   border-radius: 50%;
   border: 3px solid #D3AF37;
-
   box-shadow: 0 0 15px rgba(255,215,0,0.35);
 }
+
+/* FILMY */
 
 .video-frame {
   position: relative;
   width: 100%;
-  height: 170px;
+  aspect-ratio: 16 / 9;
+  height: auto;
   border: 2px solid #D3AF37;
   border-radius: 12px;
   overflow: hidden;
-
   box-shadow: 0 0 12px rgba(255,215,0,0.15);
+  background: #050505;
 }
 
 .video-frame iframe {
   position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 110%;
-  height: 120%;
-  transform: translate(-50%,-50%);
+  inset: 0;
+  width: 100%;
+  height: 100%;
   border: none;
 }
+
+/* MINIATURKA FILMU */
+
+.video-thumbnail {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  cursor: pointer;
+}
+
+/* WŁASNY PRZYCISK PLAY */
+
+.video-play-button {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 68px;
+  height: 46px;
+  border: none;
+  border-radius: 14px;
+  background: #ff0033;
+  color: white;
+  font-family: Arial, sans-serif;
+  font-size: 27px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 0 0 4px;
+  cursor: pointer;
+  z-index: 2;
+  box-shadow: 0 3px 15px rgba(0,0,0,0.4);
+  transition: none;
+}
+
+.video-play-button:hover,
+.video-play-button:focus,
+.video-play-button:active {
+  background: #ff0033;
+  color: white;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 3px 15px rgba(0,0,0,0.4);
+  transition: none;
+}
+
+/* WŁASNY PRZYCISK PEŁNEGO EKRANU */
+
+.video-fullscreen-button {
+  position: absolute;
+  right: 9px;
+  bottom: 9px;
+  z-index: 5;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border: 1px solid rgba(211,175,55,0.9);
+  border-radius: 8px;
+  background: rgba(2,8,23,0.85);
+  color: #D3AF37;
+  font-family: Arial, sans-serif;
+  font-size: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  opacity: 0.85;
+}
+
+.video-fullscreen-button:hover {
+  background: #D3AF37;
+  color: #0b1b3a;
+  transform: none;
+  box-shadow: none;
+}
+
+/* OBRAZKI */
+
+.nominee-image {
+  width: 100%;
+  height: 170px;
+  object-fit: cover;
+  display: block;
+  border: 2px solid #D3AF37;
+  border-radius: 12px;
+  box-shadow: 0 0 12px rgba(255,215,0,0.15);
+  cursor: zoom-in;
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.nominee-image:hover {
+  transform: scale(1.025);
+  box-shadow: 0 0 20px rgba(255,215,0,0.4);
+}
+
+/* CYTAT ROKU I SŁOWO ROKU */
+
+.quote-display {
+  width: 100%;
+  min-height: 170px;
+  padding: 22px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  border: 2px solid #D3AF37;
+  border-radius: 12px;
+  background: linear-gradient(145deg, rgba(20,25,45,0.96), rgba(2,8,23,0.98));
+  box-shadow: 0 0 15px rgba(255,215,0,0.18),
+              inset 0 0 20px rgba(255,215,0,0.06);
+}
+
+.quote-display::before {
+  content: "„";
+  position: absolute;
+  top: -15px;
+  left: 10px;
+  font-family: Georgia, serif;
+  font-size: 85px;
+  color: rgba(211,175,55,0.25);
+  pointer-events: none;
+}
+
+.quote-display::after {
+  content: "”";
+  position: absolute;
+  bottom: -48px;
+  right: 10px;
+  font-family: Georgia, serif;
+  font-size: 85px;
+  color: rgba(211,175,55,0.25);
+  pointer-events: none;
+}
+
+.quote-text {
+  position: relative;
+  z-index: 1;
+  color: #f5e6b3;
+  font-family: Georgia, serif;
+  font-size: 19px;
+  font-style: italic;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  text-shadow: 0 0 12px rgba(255,215,0,0.15);
+}
+
+/* POWIĘKSZANIE OBRAZKÓW */
+
+.image-modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(0,0,0,0.92);
+  justify-content: center;
+  align-items: center;
+  padding: 30px;
+}
+
+.image-modal.open { display: flex; }
+
+.image-modal-content {
+  position: relative;
+  max-width: 95vw;
+  max-height: 90vh;
+  padding: 12px;
+  border: 2px solid #D3AF37;
+  border-radius: 14px;
+  background: rgba(2,8,23,0.98);
+  box-shadow: 0 0 35px rgba(255,215,0,0.25);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.image-modal-content img {
+  display: block;
+  max-width: 90vw;
+  max-height: 85vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 6px;
+}
+
+.image-modal-close {
+  position: absolute;
+  top: -18px;
+  right: -18px;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border: 2px solid #D3AF37;
+  border-radius: 50%;
+  background: #0b1b3a;
+  color: #D3AF37;
+  font-family: Arial, sans-serif;
+  font-size: 26px;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 2;
+}
+
+.image-modal-close:hover {
+  background: #D3AF37;
+  color: #0b1b3a;
+}
+
+/* IKONKA INFORMACYJNA */
+
+.info-wrapper {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 8px auto 0;
+  width: fit-content;
+}
+
+.info-button {
+  width: 27px;
+  height: 27px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid #D3AF37;
+  background: rgba(211,175,55,0.12);
+  color: #D3AF37;
+  font-family: Arial, sans-serif;
+  font-size: 17px;
+  font-weight: bold;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.info-button:hover,
+.info-button:focus {
+  background: #D3AF37;
+  color: #0b1b3a;
+  outline: none;
+}
+
+.info-tooltip {
+  position: absolute;
+  bottom: 38px;
+  left: 50%;
+  transform: translateX(-50%) translateY(5px);
+  width: 250px;
+  max-width: 80vw;
+  padding: 12px 14px;
+  border: 1px solid #D3AF37;
+  border-radius: 10px;
+  background: rgba(2,8,23,0.97);
+  color: #f5e6b3;
+  font-family: Arial, sans-serif;
+  font-size: 13px;
+  line-height: 1.5;
+  text-align: center;
+  box-shadow: 0 0 18px rgba(255,215,0,0.2);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: 0.2s;
+  z-index: 20;
+}
+
+.info-wrapper:hover .info-tooltip,
+.info-wrapper:focus-within .info-tooltip,
+.info-wrapper.open .info-tooltip {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(-50%) translateY(0);
+  pointer-events: auto;
+}
+
+/* RANKING */
 
 .ranking-row {
   display: flex;
@@ -164,17 +435,13 @@ h2 {
 .dropzone {
   margin-top: 10px;
   height: 90px;
-
   background: rgba(2,8,23,0.55);
   backdrop-filter: blur(8px);
-
   border: 2px dashed #D3AF37;
   border-radius: 14px;
-
   display: flex;
   align-items: center;
   justify-content: center;
-
   transition: 0.25s;
 }
 
@@ -189,7 +456,6 @@ h2 {
   object-fit: cover;
   border-radius: 50%;
   border: 3px solid #D3AF37;
-
   box-shadow: 0 0 12px rgba(255,215,0,0.4);
 }
 
@@ -213,7 +479,6 @@ h2 {
   border-radius: 50%;
   border: 3px solid #D3AF37;
   cursor: grab;
-
   box-shadow: 0 0 12px rgba(255,215,0,0.25);
   transition: 0.2s;
 }
@@ -259,39 +524,27 @@ button:disabled {
   cursor: not-allowed;
 }
 
-.nominee-card h3 {
-  font-size: 22px;
-  font-weight: 700;
-  letter-spacing: 1px;
-  margin: 8px 0 10px;
-  min-height: 52px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
 /* RESPONSYWNOŚĆ */
 
 @media (max-width: 700px) {
-  .nominee-card {
-    width: min(320px, 90vw);
-  }
-
-  .ranking-row {
-    gap: 15px;
-  }
-
-  .rank-slot {
-    width: 100px;
-  }
-
+  .nominee-card { width: min(320px, 90vw); }
+  .ranking-row { gap: 15px; }
+  .rank-slot { width: 100px; }
   .buttons-row {
     flex-wrap: wrap;
     justify-content: center;
   }
+  .image-modal { padding: 18px; }
+  .image-modal-content {
+    max-width: 96vw;
+    max-height: 88vh;
+  }
+  .image-modal-content img {
+    max-width: 88vw;
+    max-height: 82vh;
+  }
+  .quote-text { font-size: 17px; }
 }
-
-
 </style>
 </head>
 
@@ -301,6 +554,20 @@ button:disabled {
 
 <div id="nominees" class="nominees-row"></div>
 
+<!-- OKNO POWIĘKSZONEGO OBRAZKA -->
+<div id="imageModal" class="image-modal" aria-hidden="true">
+  <div class="image-modal-content">
+    <button
+      class="image-modal-close"
+      type="button"
+      aria-label="Zamknij obrazek"
+      onclick="closeImagePreview()"
+    >×</button>
+
+    <img id="modalImage" src="" alt="Powiększony obrazek nominacji">
+  </div>
+</div>
+
 <div id="ranking" class="ranking-row"></div>
 
 <h2>UŁÓŻ KOLEJNOŚĆ</h2>
@@ -308,7 +575,6 @@ button:disabled {
 <div id="dragAvatars" class="drag-avatars"></div>
 
 <div class="buttons-row">
-
   <button id="voteBtn" onclick="submitVote()" disabled>
     Zagłosuj
   </button>
@@ -316,17 +582,15 @@ button:disabled {
   <button onclick="resetRanking()">
     Resetuj
   </button>
-
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <script>
-
 const { createClient } = supabase;
 
 const supabaseClient = createClient(
-  "https://vxbdvwjxudlxybnfsugn.supabase.co",
+  "https://vxbdvwjxudlxybnfsugn.supabase.co/",
   "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZ4YmR2d2p4dWRseHlibmZzdWduIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzExODQyODEsImV4cCI6MjA4Njc2MDI4MX0.ZJG2DTwhcj8nG9eyUN1B3Zuf2IFIIZcq1rYpsYptrBk"
 );
 
@@ -336,9 +600,193 @@ const categoryId = params.get("category");
 let nomineesList = [];
 let selected = {};
 let selfNominee = null;
+let currentCategoryName = "";
+let currentCategoryId = null;
+
+/* ROZPOZNAWANIE KATEGORII */
+
+function isQuoteCategory() {
+  const categoryName = currentCategoryName.trim().toLocaleLowerCase("pl-PL");
+
+  return (
+    categoryName === "cytat roku" ||
+    categoryName === "słowo roku"
+  );
+}
+
+/* POWIĘKSZANIE OBRAZKÓW */
+
+function openImagePreview(src, alt) {
+  const modal = document.getElementById("imageModal");
+  const modalImage = document.getElementById("modalImage");
+
+  modalImage.src = src;
+  modalImage.alt = alt || "Powiększony obrazek nominacji";
+
+  modal.classList.add("open");
+  modal.setAttribute("aria-hidden", "false");
+
+  document.body.style.overflow = "hidden";
+}
+
+function closeImagePreview() {
+  const modal = document.getElementById("imageModal");
+
+  modal.classList.remove("open");
+  modal.setAttribute("aria-hidden", "true");
+
+  document.getElementById("modalImage").src = "";
+  document.body.style.overflow = "";
+}
+
+/* ZAMYKANIE OBRAZKA KLIKNIĘCIEM POZA NIM */
+
+document.getElementById("imageModal").addEventListener("click", event => {
+  if (event.target.id === "imageModal") {
+    closeImagePreview();
+  }
+});
+
+/* ZAMYKANIE OBRAZKA KLAWISZEM ESCAPE */
+
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape") {
+    closeImagePreview();
+  }
+});
+
+/* WYCIĄGANIE ID FILMU YOUTUBE */
+
+function getYouTubeId(url) {
+  if (!url) return null;
+
+  try {
+    const parsed = new URL(url);
+
+    if (parsed.hostname.includes("youtu.be")) {
+      return parsed.pathname.split("/").filter(Boolean)[0] || null;
+    }
+
+    if (
+      parsed.hostname.includes("youtube.com") ||
+      parsed.hostname.includes("youtube-nocookie.com")
+    ) {
+      if (parsed.searchParams.get("v")) {
+        return parsed.searchParams.get("v");
+      }
+
+      const parts = parsed.pathname.split("/").filter(Boolean);
+
+      if (
+        parts[0] === "embed" ||
+        parts[0] === "shorts" ||
+        parts[0] === "live"
+      ) {
+        return parts[1] || null;
+      }
+    }
+  } catch (error) {
+    console.error("Nieprawidłowy adres filmu:", url);
+  }
+
+  return null;
+}
+
+/* WŁASNY PRZYCISK PEŁNEGO EKRANU */
+
+async function openVideoFullscreen(iframe) {
+  try {
+    if (iframe.requestFullscreen) {
+      await iframe.requestFullscreen();
+    } else if (iframe.webkitRequestFullscreen) {
+      iframe.webkitRequestFullscreen();
+    } else {
+      console.warn("Pełny ekran nie jest obsługiwany przez tę przeglądarkę.");
+    }
+  } catch (error) {
+    console.error("Nie udało się uruchomić pełnego ekranu:", error);
+  }
+}
+
+/* TWORZENIE MINIATURKI I ODTWARZACZA YOUTUBE */
+
+function createVideoPreview(videoUrl, nomineeName) {
+  const frame = document.createElement("div");
+  frame.className = "video-frame";
+
+  const videoId = getYouTubeId(videoUrl);
+
+  if (!videoId) {
+    const iframe = document.createElement("iframe");
+    iframe.src = videoUrl;
+    iframe.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+    iframe.allowFullscreen = true;
+    iframe.title = "Klip nominacji: " + nomineeName;
+
+    frame.appendChild(iframe);
+    return frame;
+  }
+
+  const thumbnail = document.createElement("img");
+  thumbnail.className = "video-thumbnail";
+  thumbnail.src = "https://img.youtube.com/vi/" + videoId + "/maxresdefault.jpg";
+  thumbnail.alt = "Miniaturka filmu: " + nomineeName;
+
+  thumbnail.onerror = () => {
+    thumbnail.onerror = null;
+    thumbnail.src = "https://img.youtube.com/vi/" + videoId + "/hqdefault.jpg";
+  };
+
+  const playButton = document.createElement("button");
+  playButton.className = "video-play-button";
+  playButton.type = "button";
+  playButton.textContent = "▶";
+  playButton.setAttribute("aria-label", "Odtwórz film " + nomineeName);
+
+  function playVideo() {
+    if (frame.querySelector("iframe")) return;
+
+    const iframe = document.createElement("iframe");
+
+    iframe.src =
+      "https://www.youtube-nocookie.com/embed/" +
+      videoId +
+      "?autoplay=1&controls=0&rel=0&modestbranding=1&iv_load_policy=3";
+
+    iframe.allow =
+      "autoplay; encrypted-media; picture-in-picture; fullscreen";
+
+    iframe.allowFullscreen = true;
+    iframe.title = "Klip nominacji: " + nomineeName;
+
+    frame.replaceChildren(iframe);
+
+    const fullscreenButton = document.createElement("button");
+    fullscreenButton.className = "video-fullscreen-button";
+    fullscreenButton.type = "button";
+    fullscreenButton.textContent = "⛶";
+    fullscreenButton.title = "Pełny ekran";
+    fullscreenButton.setAttribute("aria-label", "Otwórz film na pełnym ekranie");
+
+    fullscreenButton.addEventListener("click", () => {
+      openVideoFullscreen(iframe);
+    });
+
+    frame.appendChild(fullscreenButton);
+  }
+
+  playButton.addEventListener("click", playVideo);
+  thumbnail.addEventListener("click", playVideo);
+
+  frame.appendChild(thumbnail);
+  frame.appendChild(playButton);
+
+  return frame;
+}
+
+/* POBIERANIE KATEGORII */
 
 async function checkCategory() {
-
   const { data, error } = await supabaseClient
     .from("categories")
     .select("*")
@@ -346,26 +794,29 @@ async function checkCategory() {
     .single();
 
   if (error || !data) {
+    console.error("Błąd kategorii:", error);
     alert("Nie znaleziono kategorii.");
     window.location.href = "categories.html";
     return false;
   }
 
-  document.getElementById("categoryTitle").textContent =
-    data.name;
+  currentCategoryName = data.name;
+  currentCategoryId = String(data.id);
+
+  document.getElementById("categoryTitle").textContent = data.name;
 
   return true;
 }
 
-async function loadNominees() {
+/* POBIERANIE NOMINOWANYCH */
 
+async function loadNominees() {
   if (!categoryId) {
     window.location.href = "categories.html";
     return;
   }
 
   const validCategory = await checkCategory();
-
   if (!validCategory) return;
 
   const { data, error } = await supabaseClient
@@ -389,26 +840,22 @@ async function loadNominees() {
     return;
   }
 
-  selfNominee = nomineesList.find(
-    n => n.user_id === user.id
-  );
+  selfNominee = nomineesList.find(n => n.user_id === user.id);
 
   renderNominees();
   renderDragAvatars();
   createRanking();
-
 }
 
-loadNominees();
+/* KARTY NOMINACJI */
 
 function renderNominees() {
-
   const container = document.getElementById("nominees");
-
   container.innerHTML = "";
 
-  nomineesList.forEach(n => {
+  const isQuote = isQuoteCategory();
 
+  nomineesList.forEach(n => {
     const card = document.createElement("div");
     card.className = "nominee-card";
 
@@ -416,64 +863,131 @@ function renderNominees() {
     name.textContent = n.name;
 
     const avatar = document.createElement("img");
-    avatar.src = n.avatar_url;
+    avatar.src = n.avatar_url || "images/placeholder.png";
     avatar.className = "nominee-avatar";
+    avatar.alt = "Avatar: " + n.name;
 
-    const video = document.createElement("div");
-    video.className = "video-frame";
+    let media;
 
-    const iframe = document.createElement("iframe");
-    iframe.src = n.video_url;
-    iframe.allowFullscreen = true;
+    /* CYTAT ROKU I SŁOWO ROKU */
 
-    video.appendChild(iframe);
+    if (isQuote) {
+      media = document.createElement("div");
+      media.className = "quote-display";
+
+      const quote = document.createElement("div");
+      quote.className = "quote-text";
+      quote.textContent = n.info_text || "Brak treści.";
+
+      media.appendChild(quote);
+    }
+
+    /* KLIP WIDEO */
+
+    else if (n.video_url) {
+      media = createVideoPreview(n.video_url, n.name);
+    }
+
+    /* OBRAZ PNG LUB INNY OBRAZ */
+
+    else if (n.image_url) {
+      const image = document.createElement("img");
+
+      image.className = "nominee-image";
+      image.alt = "Obrazek nominacji: " + n.name;
+      image.src = n.image_url;
+
+      image.onerror = () => {
+        console.error("Nie znaleziono obrazka:", n.image_url);
+        image.onerror = null;
+        image.src = "images/placeholder.png";
+      };
+
+      image.addEventListener("click", () => {
+        openImagePreview(image.src, image.alt);
+      });
+
+      media = image;
+    }
+
+    /* BRAK MATERIAŁU */
+
+    else {
+      media = document.createElement("div");
+      media.className = "video-frame";
+      media.textContent = "Brak materiału";
+    }
 
     card.appendChild(name);
     card.appendChild(avatar);
-    card.appendChild(video);
+    card.appendChild(media);
+
+    /* PRZYCISK INFORMACYJNY */
+
+    if (!isQuote) {
+      const infoWrapper = document.createElement("div");
+      infoWrapper.className = "info-wrapper";
+
+      const infoButton = document.createElement("button");
+      infoButton.className = "info-button";
+      infoButton.type = "button";
+      infoButton.textContent = "i";
+      infoButton.setAttribute(
+        "aria-label",
+        "Informacje o nominacji " + n.name
+      );
+      infoButton.setAttribute("aria-expanded", "false");
+
+      const tooltip = document.createElement("div");
+      tooltip.className = "info-tooltip";
+      tooltip.textContent =
+        n.info_text || "Opis tej nominacji pojawi się wkrótce.";
+
+      infoButton.addEventListener("click", () => {
+        const isOpen = infoWrapper.classList.toggle("open");
+        infoButton.setAttribute("aria-expanded", String(isOpen));
+      });
+
+      infoWrapper.appendChild(infoButton);
+      infoWrapper.appendChild(tooltip);
+
+      card.appendChild(infoWrapper);
+    }
 
     container.appendChild(card);
-
   });
-
 }
 
+/* AVATARY DO PRZECIĄGANIA */
+
 function renderDragAvatars() {
-
   const dragContainer = document.getElementById("dragAvatars");
-
   dragContainer.innerHTML = "";
 
   nomineesList.forEach(n => {
-
     const isSelf = selfNominee && n.id === selfNominee.id;
-
     const img = document.createElement("img");
 
-    img.src = n.avatar_url;
-
-    img.className =
-      "drag-avatar" + (isSelf ? " used" : "");
-
+    img.src = n.avatar_url || "images/placeholder.png";
+    img.className = "drag-avatar" + (isSelf ? " used" : "");
     img.draggable = !isSelf;
     img.dataset.id = n.id;
+    img.alt = n.name;
 
     img.addEventListener("dragstart", drag);
-
     dragContainer.appendChild(img);
-
   });
-
 }
 
+/* RANKING */
+
 function createRanking() {
-
   const container = document.getElementById("ranking");
-
   container.innerHTML = "";
 
-  for (let i = 1; i <= 5; i++) {
+  selected = {};
 
+  for (let i = 1; i <= 5; i++) {
     const slot = document.createElement("div");
     slot.className = "rank-slot";
 
@@ -485,41 +999,30 @@ function createRanking() {
     zone.ondrop = drop;
 
     if (i === 5 && selfNominee) {
-
       zone.classList.add("locked");
 
-      zone.innerHTML =
-        `<img src="${selfNominee.avatar_url}" class="rank-avatar">`;
+      const img = document.createElement("img");
+      img.src = selfNominee.avatar_url || "images/placeholder.png";
+      img.className = "rank-avatar";
+      zone.appendChild(img);
 
       zone.dataset.value = selfNominee.id;
-
       selected[zone.id] = selfNominee.id;
-
     }
 
-    slot.innerHTML = `Miejsce ${i}`;
-
+    slot.textContent = `Miejsce ${i}`;
     slot.appendChild(zone);
-
     container.appendChild(slot);
-
   }
 
   checkCompletion();
-
 }
 
 function drag(ev) {
-
-  ev.dataTransfer.setData(
-    "text",
-    ev.target.dataset.id
-  );
-
+  ev.dataTransfer.setData("text", ev.target.dataset.id);
 }
 
 function drop(ev) {
-
   ev.preventDefault();
 
   const id = ev.dataTransfer.getData("text");
@@ -527,105 +1030,93 @@ function drop(ev) {
 
   if (zone.classList.contains("locked")) return;
 
-  if (Object.values(selected).includes(id)) return;
+  if (
+    Object.values(selected).some(value => String(value) === String(id))
+  ) {
+    return;
+  }
 
   const nominee = nomineesList.find(
-    n => n.id == id
+    n => String(n.id) === String(id)
   );
 
   if (!nominee) return;
 
-  zone.innerHTML =
-    `<img src="${nominee.avatar_url}" class="rank-avatar">`;
+  const img = document.createElement("img");
+  img.src = nominee.avatar_url || "images/placeholder.png";
+  img.className = "rank-avatar";
+
+  zone.innerHTML = "";
+  zone.appendChild(img);
 
   zone.dataset.value = id;
-
   selected[zone.id] = id;
 
   markUsed();
   checkCompletion();
-
 }
 
 function markUsed() {
-
   document.querySelectorAll(".drag-avatar").forEach(a => {
-
     const id = a.dataset.id;
 
     if (selfNominee && id == selfNominee.id) {
-
       a.classList.add("used");
       a.draggable = false;
-
       return;
-
     }
 
-    if (Object.values(selected).includes(id)) {
-
+    if (
+      Object.values(selected).some(value => String(value) === String(id))
+    ) {
       a.classList.add("used");
       a.draggable = false;
-
     } else {
-
       a.classList.remove("used");
       a.draggable = true;
-
     }
-
   });
-
 }
 
 function checkCompletion() {
-
   const filled = [
-    "rank1",
-    "rank2",
-    "rank3",
-    "rank4",
-    "rank5"
+    "rank1", "rank2", "rank3", "rank4", "rank5"
   ].every(id => {
     const zone = document.getElementById(id);
     return zone && zone.dataset.value;
   });
 
   document.getElementById("voteBtn").disabled = !filled;
-
 }
 
 function resetRanking() {
-
   selected = {};
 
   document.querySelectorAll(".dropzone").forEach(zone => {
-
     if (zone.id === "rank5" && selfNominee) {
+      const img = document.createElement("img");
+      img.src = selfNominee.avatar_url || "images/placeholder.png";
+      img.className = "rank-avatar";
 
-      zone.innerHTML =
-        `<img src="${selfNominee.avatar_url}" class="rank-avatar">`;
+      zone.innerHTML = "";
+      zone.appendChild(img);
 
       zone.dataset.value = selfNominee.id;
-
       selected[zone.id] = selfNominee.id;
-
       return;
-
     }
 
     zone.innerHTML = "";
     zone.dataset.value = "";
-
   });
 
   markUsed();
   checkCompletion();
-
 }
 
-async function submitVote() {
+/* ZAPISYWANIE GŁOSU */
 
+async function submitVote() {
   const { data: { user } } =
     await supabaseClient.auth.getUser();
 
@@ -654,11 +1145,26 @@ async function submitVote() {
   }
 
   alert("Głos zapisany!");
-
   window.location.href = "categories.html";
-
 }
 
+/* ZAMYKANIE OPISÓW PO KLIKNIĘCIU POZA NIMI */
+
+document.addEventListener("click", event => {
+  document.querySelectorAll(".info-wrapper.open").forEach(wrapper => {
+    if (!wrapper.contains(event.target)) {
+      wrapper.classList.remove("open");
+
+      const button = wrapper.querySelector(".info-button");
+
+      if (button) {
+        button.setAttribute("aria-expanded", "false");
+      }
+    }
+  });
+});
+
+loadNominees();
 </script>
 
 </body>
