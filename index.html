@@ -647,9 +647,17 @@ const supabaseClient = createClient(
 /* LOGOWANIE DISCORD */
 
 document.getElementById("login").onclick = async () => {
-    await supabaseClient.auth.signInWithOAuth({
-        provider: "discord"
+    const { error } = await supabaseClient.auth.signInWithOAuth({
+        provider: "discord",
+        options: {
+            redirectTo: "https://najek78.github.io/index.html"
+        }
     });
+
+    if (error) {
+        console.error("Błąd logowania:", error);
+        alert("Nie udało się zalogować.");
+    }
 };
 
 supabaseClient.auth.onAuthStateChange((event, session) => {
