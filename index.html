@@ -24,7 +24,8 @@
 body {
     margin: 0;
     min-height: 100vh;
-    overflow: hidden;
+    overflow-x: hidden;
+    overflow-y: auto;
     color: var(--gold);
     font-family: 'Cinzel', serif;
 
@@ -242,11 +243,9 @@ body::after {
 /* CENTRALNA CZĘŚĆ */
 
 .main-container {
-    position: fixed;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    width: min(620px, 90vw);
+    position: relative;
+    width: min(680px, 92vw);
+    margin: 5vh auto;
     text-align: center;
     z-index: 2;
 
@@ -262,8 +261,8 @@ body::after {
     background:
         linear-gradient(
             145deg,
-            rgba(12,25,48,0.88),
-            rgba(3,10,24,0.88)
+            rgba(12,25,48,0.93),
+            rgba(3,10,24,0.94)
         );
 
     box-shadow:
@@ -435,6 +434,161 @@ button:active {
         0 0 35px rgba(255,215,0,0.2);
 }
 
+/* ODLICZANIE */
+
+.countdown-section {
+    margin-top: 30px;
+}
+
+.section-heading {
+    color: var(--light-gold);
+    font-size: 17px;
+    letter-spacing: 3px;
+    margin: 15px 0;
+    text-shadow: 0 0 12px rgba(255,215,0,0.4);
+}
+
+.countdown-description {
+    color: rgba(255,230,154,0.8);
+    font-size: 12px;
+    letter-spacing: 1px;
+    line-height: 1.8;
+    margin-bottom: 20px;
+}
+
+.countdown-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.countdown-box {
+    padding: 17px 5px;
+    border: 1px solid rgba(211,175,55,0.45);
+    border-radius: 12px;
+
+    background: linear-gradient(
+        145deg,
+        rgba(211,175,55,0.12),
+        rgba(3,10,24,0.65)
+    );
+
+    box-shadow:
+        inset 0 0 15px rgba(211,175,55,0.05),
+        0 0 12px rgba(211,175,55,0.08);
+}
+
+.countdown-number {
+    display: block;
+    color: var(--light-gold);
+    font-size: 34px;
+    font-weight: 800;
+    text-shadow: 0 0 15px rgba(255,215,0,0.45);
+    font-variant-numeric: tabular-nums;
+}
+
+.countdown-label {
+    display: block;
+    margin-top: 5px;
+    color: var(--gold);
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+#countdownFinished {
+    display: none;
+    color: var(--light-gold);
+    font-size: 17px;
+    line-height: 1.8;
+    padding: 20px 10px;
+    border: 1px solid rgba(211,175,55,0.45);
+    border-radius: 12px;
+    background: rgba(211,175,55,0.08);
+}
+
+/* REGULAMIN */
+
+.rules-section {
+    margin-top: 35px;
+    text-align: left;
+}
+
+.rules-section > .section-heading {
+    text-align: center;
+    margin-bottom: 22px;
+}
+
+.rule-block {
+    margin: 15px 0;
+    padding: 16px 18px;
+    border: 1px solid rgba(211,175,55,0.25);
+    border-radius: 12px;
+    background: rgba(7,18,37,0.65);
+}
+
+.rule-block h3 {
+    color: var(--light-gold);
+    font-size: 13px;
+    letter-spacing: 1.5px;
+    margin: 0 0 12px;
+}
+
+.rule-block p {
+    color: rgba(255,230,154,0.85);
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    line-height: 1.8;
+    margin: 7px 0;
+}
+
+.rule-block ul {
+    padding-left: 20px;
+    margin: 8px 0;
+}
+
+.rule-block li {
+    color: rgba(255,230,154,0.85);
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    line-height: 1.8;
+    padding-left: 4px;
+    margin: 5px 0;
+}
+
+.points-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 12px;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+}
+
+.points-table th,
+.points-table td {
+    padding: 10px;
+    border-bottom: 1px solid rgba(211,175,55,0.2);
+    text-align: center;
+}
+
+.points-table th {
+    color: var(--light-gold);
+    font-weight: bold;
+}
+
+.points-table td {
+    color: rgba(255,230,154,0.85);
+}
+
+.rules-footer {
+    color: rgba(255,230,154,0.6);
+    font-family: Arial, sans-serif;
+    font-size: 11px;
+    text-align: center;
+    line-height: 1.7;
+    margin-top: 22px;
+}
+
 /* ANIMACJE */
 
 @keyframes floating {
@@ -449,11 +603,11 @@ button:active {
 @keyframes entrance {
     from {
         opacity: 0;
-        transform: translate(-50%, -45%);
+        transform: translateY(20px);
     }
     to {
         opacity: 1;
-        transform: translate(-50%, -50%);
+        transform: translateY(0);
     }
 }
 
@@ -520,17 +674,14 @@ button:active {
 
 @media (max-width: 600px) {
     body {
-        overflow: auto;
+        overflow-x: hidden;
+        overflow-y: auto;
         min-height: 100svh;
     }
 
     .main-container {
-        position: relative;
-        top: auto;
-        left: auto;
-        transform: none;
         width: 94%;
-        margin: 35px auto;
+        margin: 25px auto;
     }
 
     .main-card {
@@ -554,6 +705,32 @@ button:active {
 
     .side-decoration {
         display: none;
+    }
+
+    .countdown-grid {
+        gap: 6px;
+    }
+
+    .countdown-box {
+        padding: 13px 3px;
+    }
+
+    .countdown-number {
+        font-size: 25px;
+    }
+
+    .countdown-label {
+        font-size: 9px;
+        letter-spacing: 0;
+    }
+
+    .rule-block {
+        padding: 13px;
+    }
+
+    .rule-block p,
+    .rule-block li {
+        font-size: 12px;
     }
 }
 
@@ -631,6 +808,184 @@ button:active {
             EDYCJA 2026
         </div>
 
+        <!-- ODLICZANIE -->
+        <section class="countdown-section">
+            <div class="section-heading">
+            </div>
+
+            <div class="countdown-description">
+                Na oddanie głosów pozostało:
+            </div>
+
+            <div class="countdown-grid" id="countdown">
+                <div class="countdown-box">
+                    <span class="countdown-number" id="days">00</span>
+                    <span class="countdown-label">DNI</span>
+                </div>
+
+                <div class="countdown-box">
+                    <span class="countdown-number" id="hours">00</span>
+                    <span class="countdown-label">GODZIN</span>
+                </div>
+
+                <div class="countdown-box">
+                    <span class="countdown-number" id="minutes">00</span>
+                    <span class="countdown-label">MINUT</span>
+                </div>
+
+                <div class="countdown-box">
+                    <span class="countdown-number" id="seconds">00</span>
+                    <span class="countdown-label">SEKUND</span>
+                </div>
+            </div>
+
+            <div id="countdownFinished">
+                GŁOSOWANIE ZOSTAŁO ZAKOŃCZONE
+                <br>
+                Dziękujemy za udział w Złotych Heimerkach 2026!
+            </div>
+        </section>
+
+        <div class="separator"></div>
+
+        <!-- REGULAMIN -->
+        <section class="rules-section">
+
+            <div class="section-heading">
+                REGULAMIN GŁOSOWANIA
+            </div>
+
+            <div class="rule-block">
+                <h3>§ 1. ZASADY OGÓLNE</h3>
+
+                <p>
+                    1. Głosowanie w plebiscycie Złote Heimerki 2026
+                    odbywa się za pośrednictwem oficjalnej strony internetowej.
+                </p>
+
+                <p>
+                    2. Do głosowania wymagane jest zalogowanie
+                    za pomocą konta Discord.
+                </p>
+
+                <p>
+                    3. Każdy uczestnik oddaje głosy samodzielnie i anonimowo.
+                </p>
+
+                <p>
+                    4. Wyniki głosowania pozostają tajne aż do
+                    oficjalnego ogłoszenia podczas gali.
+                </p>
+            </div>
+
+            <div class="rule-block">
+                <h3>§ 2. ODDawANIE GŁOSÓW</h3>
+
+                <p>
+                    1. W każdej kategorii uczestnik wybiera
+                    pięć nominacji i przypisuje im miejsca od 1. do 5.
+                </p>
+
+                <p>
+                    2. Głosowanie kończy się 28 grudnia 2026 r.
+                    o godzinie 00:00 czasu polskiego.
+                </p>
+
+            </div>
+
+            <div class="rule-block">
+                <h3>§ 3. SYSTEM PUNKTACJI</h3>
+
+                <p>
+                    Każde miejsce przyznaje nominacji określoną
+                    liczbę punktów:
+                </p>
+
+                <table class="points-table">
+                    <thead>
+                        <tr>
+                            <th>Miejsce</th>
+                            <th>Punkty</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1. miejsce</td>
+                            <td>5 punktów</td>
+                        </tr>
+                        <tr>
+                            <td>2. miejsce</td>
+                            <td>4 punkty</td>
+                        </tr>
+                        <tr>
+                            <td>3. miejsce</td>
+                            <td>3 punkty</td>
+                        </tr>
+                        <tr>
+                            <td>4. miejsce</td>
+                            <td>2 punkty</td>
+                        </tr>
+                        <tr>
+                            <td>5. miejsce</td>
+                            <td>1 punkt</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <p>
+                    Zwycięzcą kategorii zostaje nominacja,
+                    która uzyska największą łączną liczbę punktów.
+                </p>
+            </div>
+
+            <div class="rule-block">
+                <h3>§ 4. ROZSTRZYGANIE REMISÓW</h3>
+
+                <p>
+                    W przypadku uzyskania identycznej liczby punktów
+                    przez dwie lub więcej nominacji stosuje się
+                    następującą kolejność:
+                </p>
+
+                <ul>
+                    <li>
+                        Najpierw porównuje się liczbę zdobytych
+                        pierwszych miejsc.
+                    </li>
+                    <li>
+                        Jeżeli remis nadal występuje, porównuje się
+                        liczbę drugich miejsc.
+                    </li>
+                    <li>
+                        Następnie porównuje się liczbę trzecich,
+                        czwartych i piątych miejsc.
+                    </li>
+                    <li>
+                        Jeżeli po porównaniu wszystkich miejsc remis
+                        nadal się utrzymuje, zwycięzca zostaje
+                        wyłoniony w drodze losowania podczas gali.
+                    </li>
+                </ul>
+            </div>
+
+            <div class="rule-block">
+                <h3>§ 5. OGŁOSZENIE WYNIKÓW</h3>
+
+                <p>
+                    1. Oficjalne wyniki zostaną ogłoszone
+                    podczas gali Złote Heimerki 2026.
+                </p>
+
+            </div>
+
+            <div class="rules-footer">
+                Udział w głosowaniu oznacza akceptację powyższych zasad.
+                <br>
+                ZŁOTE HEIMERKI 2026
+            </div>
+
+        </section>
+
     </div>
 </div>
 
@@ -641,8 +996,64 @@ const { createClient } = supabase;
 
 const supabaseClient = createClient(
     "https://vxbdvwjxudlxybnfsugn.supabase.co/",
-    "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZ4YmR2d2p4dWRseHlibmZzdWduIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzExODQyODEsImV4cCI6MjA4Njc2MDI4MX0.ZJG2DTwhcj8nG9eyUN1B3Zuf2IFIIZcq1rYpsYptrBk"
+    "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXAiLCJyZWYiOiJ2eGJkdndqeHVkbHh5Ym5mc3VnbiIsInJvbGUiOiJhbm9uIiwiaWF0IjoxNzcxMTg0MjgxLCJleHAiOjIwODY3NjAyODF9.ZJG2DTwhcj8nG9eyUN1B3Zuf2IFIIZcq1rYpsYptrBk"
 );
+
+/* ODLICZANIE DO KOŃCA GŁOSOWANIA */
+
+/*
+   28 grudnia 2026, godz. 00:00
+   Czas polski zimowy: UTC+1
+*/
+
+const votingDeadline = new Date(
+    "2026-12-28T00:00:00+01:00"
+).getTime();
+
+function updateCountdown() {
+    const now = Date.now();
+    const difference = votingDeadline - now;
+
+    const countdown = document.getElementById("countdown");
+    const finished = document.getElementById("countdownFinished");
+
+    if (difference <= 0) {
+        countdown.style.display = "none";
+        finished.style.display = "block";
+        return;
+    }
+
+    const days = Math.floor(
+        difference / (1000 * 60 * 60 * 24)
+    );
+
+    const hours = Math.floor(
+        (difference / (1000 * 60 * 60)) % 24
+    );
+
+    const minutes = Math.floor(
+        (difference / (1000 * 60)) % 60
+    );
+
+    const seconds = Math.floor(
+        (difference / 1000) % 60
+    );
+
+    document.getElementById("days").textContent =
+        String(days).padStart(2, "0");
+
+    document.getElementById("hours").textContent =
+        String(hours).padStart(2, "0");
+
+    document.getElementById("minutes").textContent =
+        String(minutes).padStart(2, "0");
+
+    document.getElementById("seconds").textContent =
+        String(seconds).padStart(2, "0");
+}
+
+updateCountdown();
+setInterval(updateCountdown, 1000);
 
 /* LOGOWANIE DISCORD */
 
@@ -728,7 +1139,13 @@ async function loadParticipantAvatars() {
 /* OBSŁUGA ZALOGOWANEGO UŻYTKOWNIKA */
 
 async function loadUser() {
-    const { data: { user } } = await supabaseClient.auth.getUser();
+    const { data: { user }, error } =
+        await supabaseClient.auth.getUser();
+
+    if (error) {
+        console.error("Nie udało się pobrać użytkownika:", error);
+        return;
+    }
 
     if (user) {
         showUser(user);
@@ -739,7 +1156,9 @@ async function showUser(user) {
     document.getElementById("login").style.display = "none";
 
     const avatar = user.user_metadata.avatar_url;
-    const name = user.user_metadata.full_name || user.user_metadata.name || "Użytkownik";
+    const name = user.user_metadata.full_name ||
+                 user.user_metadata.name ||
+                 "Użytkownik";
 
     const userBox = document.getElementById("user");
     userBox.replaceChildren();
@@ -766,18 +1185,29 @@ async function showUser(user) {
     logoutButton.onclick = logout;
     userBox.appendChild(logoutButton);
 
-    await supabaseClient.from("users").upsert({
-    id: user.id,
-    auth_user_id: user.id,
-    username: name,
-    avatar_url: avatar
-}, {
-    onConflict: "id"
-});
+    const { error } = await supabaseClient.from("users").upsert({
+        id: user.id,
+        auth_user_id: user.id,
+        username: name,
+        avatar_url: avatar
+    }, {
+        onConflict: "id"
+    });
+
+    if (error) {
+        console.error("Nie udało się zapisać użytkownika:", error);
+    }
 }
 
 async function logout() {
-    await supabaseClient.auth.signOut();
+    const { error } = await supabaseClient.auth.signOut();
+
+    if (error) {
+        console.error("Błąd wylogowania:", error);
+        alert("Nie udało się wylogować.");
+        return;
+    }
+
     window.location.reload();
 }
 
