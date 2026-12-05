@@ -1207,7 +1207,10 @@ function renderNominees() {
 
         /* MONOLOG ROKU */
 
-        else if (isMonologue) {
+        else if (
+    isMonologue &&
+    n.name === "LEMIAK"
+) {
             media = document.createElement("button");
             media.type = "button";
             media.className = "monologue-display";
