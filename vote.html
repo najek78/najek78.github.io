@@ -1138,10 +1138,21 @@ async function submitVote() {
     });
 
   if (error) {
-    console.error(error);
-    alert("Nie udało się zapisać głosu.");
+    console.error("Błąd zapisu głosu:", {
+        message: error.message,
+        code: error.code,
+        details: error.details,
+        hint: error.hint
+    });
+
+    alert(
+        "Nie udało się zapisać głosu.\n\n" +
+        error.message +
+        "\nKod: " + error.code
+    );
+
     return;
-  }
+}
 
   alert("Głos zapisany!");
   window.location.href = "categories.html";
